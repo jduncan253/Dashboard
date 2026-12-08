@@ -339,7 +339,7 @@
   <div>
     <div class="date-eyebrow" id="dateEyebrow">Monday · December 7, 2026</div>
     <div class="clock" id="clock">6:02 <span>PM CT</span></div>
-    <div class="greeting">Good evening, <strong>Josh &amp; Wilson</strong> — here's tonight at home.</div>
+    <div class="greeting" id="greeting">Good evening, <strong>Josh &amp; Wilson</strong> — here's tonight at home.</div>
   </div>
 
   <div class="weather" aria-label="North Richland Hills weather">
@@ -368,7 +368,7 @@
   <section class="card cal" aria-labelledby="cal-h">
     <h2 id="cal-h">Calendar <span class="pill teal">Today &amp; this week</span></h2>
 
-    <div class="today-label">Today — <span>Mon, Dec 7</span></div>
+    <div class="today-label">Today — <span id="todayLabel">Tue, Dec 8</span></div>
 
     <article class="event next">
       <div class="event-time">6:30–6:50 PM</div>
@@ -387,18 +387,18 @@
     </article>
 
     <article class="event">
-      <div class="event-time">TODAY</div>
+      <div class="event-time">8:00–8:30 PM</div>
       <div>
-        <div class="event-title">Prescription refill requested</div>
-        <div class="event-sub">Dextroamphetamine-amphetamine 5 mg — expired Dec 4, with the care team for review. CVS #8330, Rufe Snow Dr.</div>
+        <div class="event-title">Wilson — Gym / Walk</div>
+        <div class="event-sub">Evening walk or gym.</div>
       </div>
     </article>
 
     <article class="event tv-hide">
       <div class="event-time">TODAY</div>
       <div>
-        <div class="event-title">SpaceX recruiter outreach</div>
-        <div class="event-sub">Vanessa Gonzalez on LinkedIn — Automation &amp; Controls Engineer, Starship production, Cape Canaveral (onsite, FL). Asked for an updated résumé + times for a 20-min call. No reply yet.</div>
+        <div class="event-title">Prescription refill — sent to CVS</div>
+        <div class="event-sub">Approved Dec 7, sent to CVS #8330, Rufe Snow Dr. Not ready for pickup yet — check before heading over.</div>
       </div>
     </article>
 
@@ -510,7 +510,7 @@
   <span class="item"><b>Wed</b> AirPods pickup deadline</span><span class="sep">•</span>
   <span class="item"><b>Thu</b> Payday + Venture X AutoPay</span><span class="sep">•</span>
   <span class="item"><b>Dec 23, 9:55 AM</b> Charlotte check-in opens</span>
-  <span class="snapshot">Snapshot: Tue Dec 8, 2026 · 8:25 AM CT · Weather: Weather.com, North Richland Hills</span>
+  <span class="snapshot">Snapshot: Tue Dec 8, 2026 · 11:58 AM CT · Weather: Weather.com, North Richland Hills</span>
 </footer>
 
 <script>
@@ -527,6 +527,15 @@
       var dateFmt = new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long',month:'long',day:'numeric',year:'numeric'});
       var eyebrow = document.getElementById('dateEyebrow');
       if(eyebrow) eyebrow.textContent = dateFmt.format(now);
+      // Greeting and "Today" label are automatic — no manual update needed
+      var h = parseInt(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',hour12:false}).format(now), 10);
+      var greet = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : h < 21 ? 'Good evening' : 'Good night';
+      var dayPart = h < 12 ? 'today' : h < 17 ? 'this afternoon' : h < 21 ? 'tonight' : 'tonight';
+      var gEl = document.getElementById('greeting');
+      if(gEl) gEl.innerHTML = greet + ', <strong>Josh &amp; Wilson</strong> — here\'s ' + dayPart + ' at home.';
+      var todayFmt = new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',month:'short',day:'numeric'});
+      var tEl = document.getElementById('todayLabel');
+      if(tEl) tEl.textContent = todayFmt.format(now);
     }catch(e){}
   }
   tick(); setInterval(tick, 15000);
